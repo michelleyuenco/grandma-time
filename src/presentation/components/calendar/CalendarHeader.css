@@ -1,0 +1,55 @@
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background-color: var(--color-background);
+  border-bottom: 1px solid var(--color-border);
+  transition: padding 0.3s ease-in-out, gap 0.3s ease-in-out;
+}
+
+.calendar-header__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.calendar-header__title {
+  margin: 0;
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  color: var(--color-text);
+  transition: font-size 0.3s ease-in-out;
+}
+
+/* Compact mode - shrinks when date is selected */
+.calendar-header--compact {
+  padding: var(--spacing-sm) var(--spacing-lg);
+}
+
+.calendar-header--compact .calendar-header__title {
+  font-size: var(--font-size-xl);
+}
+
+@media (max-width: 640px) {
+  .calendar-header {
+    flex-direction: column;
+    gap: var(--spacing-md);
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .calendar-header__title {
+    font-size: var(--font-size-xl);
+    min-width: auto;
+  }
+
+  /* Even more compact on mobile when date selected */
+  .calendar-header--compact {
+    padding: var(--spacing-xs) var(--spacing-md);
+    gap: var(--spacing-sm);
+  }
+
+  .calendar-header--compact .calendar-header__title {
+    font-size: var(--font-size-lg);
+  }
+}

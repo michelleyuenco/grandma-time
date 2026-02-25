@@ -1,0 +1,308 @@
+.visit-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.visit-form__date-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--spacing-xs);
+}
+
+.visit-form__date-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-light);
+}
+
+.visit-form__date-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.visit-form__date-display {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-primary);
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(37, 99, 235, 0.08);
+  transition: background-color 0.2s;
+}
+
+.visit-form__date-picker:hover .visit-form__date-display {
+  background-color: rgba(37, 99, 235, 0.15);
+}
+
+.visit-form__date-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 16px; /* Prevents iOS zoom */
+}
+
+.visit-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-md);
+}
+
+.visit-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.visit-form__expandable-section {
+  /* Container for expandable sections */
+}
+
+.visit-form__collapsible-content {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease-in-out, opacity 0.25s ease-in-out, margin-top 0.3s ease-in-out;
+  margin-top: 0;
+}
+
+.visit-form__collapsible-content--expanded {
+  max-height: 600px;
+  opacity: 1;
+  margin-top: var(--spacing-xs);
+}
+
+.visit-form__field--no-label {
+  gap: 0;
+}
+
+.visit-form__label {
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.visit-form__label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-xs);
+}
+
+.visit-form__text-button {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-primary);
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.visit-form__text-button:hover {
+  color: rgba(37, 99, 235, 0.8);
+  text-decoration: underline;
+}
+
+.visit-form__text-button:active {
+  color: rgba(37, 99, 235, 1);
+}
+
+.visit-form__time-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-md);
+}
+
+.visit-form__time-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.visit-form__time-label {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-text-light);
+}
+
+.visit-form__toggle-button {
+  padding: var(--spacing-xs);
+  font-size: var(--font-size-base);
+  line-height: 1;
+  color: var(--color-text-light);
+  background-color: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+}
+
+.visit-form__toggle-button svg {
+  transition: transform 0.25s ease;
+}
+
+.visit-form__toggle-button:hover {
+  color: var(--color-primary);
+  background-color: rgba(37, 99, 235, 0.08);
+  transform: scale(1.05);
+}
+
+.visit-form__toggle-button:focus {
+  outline: none;
+}
+
+.visit-form__toggle-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.visit-form__toggle-button--expanded svg {
+  /* Chevron in expanded state */
+}
+
+.visit-form__toggle-button--expanded:hover svg {
+  transform: translateY(2px);
+}
+
+.visit-form__input {
+  padding: var(--spacing-md);
+  font-size: var(--font-size-lg);
+  font-family: inherit;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  min-height: var(--touch-target-min);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.visit-form__input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.visit-form__input::placeholder {
+  color: var(--color-text-light);
+}
+
+.visit-form__textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.visit-form__existing-photos,
+.visit-form__pending-photos {
+  display: flex;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+  margin-bottom: var(--spacing-sm);
+  max-width: 100%;
+}
+
+.visit-form__photo-preview {
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+
+.visit-form__photo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.visit-form__photo-remove {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background-color: var(--color-error);
+  color: white;
+  border-radius: var(--radius-full);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.visit-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-md);
+  padding-top: var(--spacing-sm);
+  margin-top: var(--spacing-xs);
+  border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 640px) {
+  .visit-form {
+    gap: var(--spacing-sm);
+  }
+
+  .visit-form__row {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-sm);
+  }
+
+  .visit-form__input {
+    padding: var(--spacing-sm);
+    font-size: var(--font-size-base);
+  }
+
+  .visit-form__textarea {
+    min-height: 80px;
+    rows: 3;
+  }
+
+  .visit-form__text-button {
+    font-size: 12px;
+    padding: var(--spacing-xs);
+  }
+
+  .visit-form__time-row {
+    gap: var(--spacing-sm);
+  }
+
+  .visit-form__toggle-button {
+    min-width: 24px;
+    min-height: 24px;
+    font-size: var(--font-size-sm);
+  }
+
+  .visit-form__actions {
+    flex-direction: column-reverse;
+    gap: var(--spacing-sm);
+    padding-top: var(--spacing-xs);
+  }
+
+  .visit-form__actions .btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,131 @@
+.visit-panel {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-background);
+  border-top: 1px solid var(--color-border);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  max-height: 50vh;
+  animation: slideUp 0.3s ease-out;
+  overflow: hidden;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08),
+              0 -2px 8px rgba(0, 0, 0, 0.04);
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.visit-panel--empty {
+  padding: var(--spacing-xl);
+  text-align: center;
+}
+
+.visit-panel__hint {
+  color: var(--color-text-light);
+  font-size: var(--font-size-lg);
+  margin: 0;
+}
+
+.visit-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.visit-panel__date {
+  margin: 0;
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.visit-panel__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target-min);
+  height: var(--touch-target-min);
+  border: none;
+  background: none;
+  color: var(--color-text-light);
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.visit-panel__close:hover {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.visit-panel__content {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-md);
+}
+
+.visit-panel__no-visits {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-xl);
+  text-align: center;
+}
+
+.visit-panel__no-visits p {
+  margin: 0;
+  color: var(--color-text-light);
+  font-size: var(--font-size-lg);
+}
+
+.visit-panel__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.visit-panel__footer {
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-top: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+@media (min-width: 1024px) {
+  .visit-panel {
+    position: fixed;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 400px;
+    max-height: none;
+    border-top: none;
+    border-left: 1px solid var(--color-border);
+    border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+    box-shadow: -8px 0 24px rgba(0, 0, 0, 0.08),
+                -4px 0 12px rgba(0, 0, 0, 0.04);
+    animation: slideInRight 0.3s ease-out;
+    overflow: hidden;
+  }
+
+  @keyframes slideInRight {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+}

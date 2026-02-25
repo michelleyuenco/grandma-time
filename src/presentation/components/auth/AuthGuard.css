@@ -1,0 +1,14 @@
+.auth-guard__loading {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  color: var(--color-text-light);
+  font-size: var(--font-size-lg);
+}
+
+.auth-guard__loading p {
+  margin: 0;
+}

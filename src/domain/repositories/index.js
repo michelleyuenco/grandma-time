@@ -1,0 +1,6 @@
+export { IVisitRepository } from './IVisitRepository'
+export { IFamilyMemberRepository } from './IFamilyMemberRepository'
+export { IPhotoRepository } from './IPhotoRepository'
+export { ICategoryRepository } from './ICategoryRepository'
+export { IChannelRepository } from './IChannelRepository'
+export { IHolidayRepository } from './IHolidayRepository'

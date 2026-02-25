@@ -1,0 +1,273 @@
+/*
+ * Minimalist Day Cell
+ * Fills its container (1/7 width, 1/4 height of calendar)
+ */
+
+.day-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: var(--spacing-xs);
+  height: 100%;
+  width: 100%;
+  padding: var(--spacing-md);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.day-cell:hover {
+  background-color: var(--color-surface);
+}
+
+.day-cell:active {
+  background-color: var(--color-border);
+}
+
+/* Today - subtle highlight */
+.day-cell--today {
+  background-color: var(--color-surface);
+}
+
+.day-cell--today .day-cell__number {
+  background-color: var(--color-primary);
+  color: white;
+  border-radius: var(--radius-full);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-base);
+}
+
+/* Selected state */
+.day-cell--selected {
+  background-color: rgba(37, 99, 235, 0.06);
+}
+
+.day-cell--selected .day-cell__number {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* Day header - contains number and optional holiday */
+.day-cell__header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+/* Day number */
+.day-cell__number {
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  color: var(--color-text);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* Holiday indicator */
+.day-cell--holiday .day-cell__number {
+  color: var(--color-error);
+}
+
+.day-cell__holiday {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--color-error);
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+/* Content indicators - fit content naturally */
+.day-cell__indicators {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--spacing-xs);
+  flex: 0 1 auto;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Content badge - fit content naturally with compact spacing */
+.day-cell__badge {
+  display: flex;
+  align-items: flex-start;
+  gap: 3px;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  padding-left: var(--spacing-xs);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+
+.day-cell__badge-icon {
+  font-size: 12px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  margin-left: 0;
+}
+
+.day-cell__badge-title {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  text-overflow: ellipsis;
+  word-break: break-word;
+}
+
+/* More indicator */
+.day-cell__more {
+  font-size: 11px;
+  color: var(--color-text-light);
+  font-weight: 500;
+}
+
+/* Tablet - medium screens */
+@media (min-width: 641px) and (max-width: 1023px) {
+  .day-cell {
+    padding: var(--spacing-sm) var(--spacing-md);
+    gap: var(--spacing-xs);
+  }
+
+  .day-cell__holiday {
+    font-size: 9px;
+  }
+
+  .day-cell__badge {
+    font-size: 11px;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    padding-left: 3px;
+    gap: 3px;
+    line-height: 1.4;
+  }
+
+  .day-cell__badge-icon {
+    font-size: 11px;
+    margin-left: 0;
+  }
+
+  .day-cell__badge-title {
+    -webkit-line-clamp: 2;
+  }
+
+  .day-cell__indicators {
+    gap: var(--spacing-xs);
+  }
+}
+
+/* Desktop - larger screens get more padding and show more text */
+@media (min-width: 1024px) {
+  .day-cell {
+    padding: var(--spacing-md) var(--spacing-lg);
+    gap: var(--spacing-sm);
+  }
+
+  .day-cell__header {
+    gap: 3px;
+  }
+
+  .day-cell__number {
+    font-size: var(--font-size-lg);
+  }
+
+  .day-cell__holiday {
+    font-size: 11px;
+  }
+
+  .day-cell--today .day-cell__number {
+    width: 32px;
+    height: 32px;
+    font-size: var(--font-size-base);
+  }
+
+  .day-cell__badge {
+    font-size: 13px;
+    padding: var(--spacing-sm) var(--spacing-md);
+    padding-left: var(--spacing-sm);
+    gap: 4px;
+    line-height: 1.5;
+  }
+
+  .day-cell__badge-icon {
+    font-size: 14px;
+    margin-top: 2px;
+    margin-left: 0;
+  }
+
+  .day-cell__badge-title {
+    -webkit-line-clamp: 3;
+  }
+
+  .day-cell__indicators {
+    gap: var(--spacing-sm);
+  }
+}
+
+/* Mobile - compact but still readable */
+@media (max-width: 640px) {
+  .day-cell {
+    padding: var(--spacing-xs);
+    gap: 2px;
+  }
+
+  .day-cell__header {
+    gap: 1px;
+  }
+
+  .day-cell__number {
+    font-size: var(--font-size-sm);
+  }
+
+  .day-cell__holiday {
+    font-size: 8px;
+  }
+
+  .day-cell--today .day-cell__number {
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+  }
+
+  .day-cell__badge {
+    font-size: 10px;
+    padding: 3px 4px;
+    padding-left: 2px;
+    gap: 2px;
+    line-height: 1.3;
+  }
+
+  .day-cell__badge-icon {
+    font-size: 10px;
+    margin-top: 0;
+    margin-left: 0;
+  }
+
+  .day-cell__badge-title {
+    -webkit-line-clamp: 2;
+  }
+
+  .day-cell__more {
+    font-size: 9px;
+  }
+
+  .day-cell__indicators {
+    gap: 3px;
+  }
+}

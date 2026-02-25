@@ -1,0 +1,223 @@
+/*
+ * Calendar Grid with Lazy Loading
+ * Initial view: 4 weeks filling viewport
+ * Scrollable to load more weeks
+ */
+
+.calendar-grid {
+  padding: var(--spacing-lg) var(--spacing-2xl);
+  background-color: var(--color-background);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* Header with weekday names */
+.calendar-grid__header {
+  display: flex;
+  flex-shrink: 0;
+  margin-bottom: var(--spacing-lg);
+}
+
+.calendar-grid__month-header {
+  width: 52px;
+  flex-shrink: 0;
+}
+
+.calendar-grid__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--spacing-md);
+  flex: 1;
+}
+
+.calendar-grid__weekday {
+  text-align: center;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Highlight weekend days */
+.calendar-grid__weekday--weekend {
+  color: var(--color-text-light);
+}
+
+/* Scrollable container */
+.calendar-grid__scroll-container {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar but keep functionality */
+.calendar-grid__scroll-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.calendar-grid__scroll-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.calendar-grid__scroll-container::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+.calendar-grid__scroll-container::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-light);
+}
+
+/* Weeks container */
+.calendar-grid__weeks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* Each week row - calculate height to fit 4 in viewport */
+.calendar-grid__week-row {
+  display: flex;
+  gap: var(--spacing-md);
+  /* Height = (100% - 3 gaps) / 4 weeks */
+  /* Using calc with viewport-relative units */
+  min-height: calc((100vh - 200px) / 4);
+  flex-shrink: 0;
+}
+
+/* Month label - compact design */
+.calendar-grid__month-cell {
+  width: 52px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding-top: var(--spacing-md);
+  padding-right: var(--spacing-xs);
+}
+
+.calendar-grid__month-label {
+  text-align: right;
+}
+
+.calendar-grid__month-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: 0.01em;
+}
+
+.calendar-grid__month-year {
+  font-size: 9px;
+  color: var(--color-text-light);
+  font-weight: 400;
+  margin-top: 1px;
+}
+
+/* Days grid */
+.calendar-grid__days {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--spacing-md);
+}
+
+/* Day wrapper */
+.calendar-grid__day-wrapper {
+  display: flex;
+  min-width: 0;
+}
+
+/* Sentinels for infinite scroll */
+.calendar-grid__sentinel {
+  height: 1px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .calendar-grid {
+    padding: var(--spacing-md) var(--spacing-lg);
+  }
+
+  .calendar-grid__month-header,
+  .calendar-grid__month-cell {
+    width: 44px;
+  }
+
+  .calendar-grid__weekday {
+    font-size: 12px;
+  }
+
+  .calendar-grid__month-name {
+    font-size: 10px;
+  }
+
+  .calendar-grid__month-year {
+    font-size: 8px;
+  }
+
+  .calendar-grid__weekdays,
+  .calendar-grid__days,
+  .calendar-grid__weeks,
+  .calendar-grid__week-row {
+    gap: var(--spacing-sm);
+  }
+
+  .calendar-grid__week-row {
+    min-height: calc((100vh - 180px) / 4);
+  }
+
+  .calendar-grid__header {
+    margin-bottom: var(--spacing-md);
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .calendar-grid {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .calendar-grid__header {
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .calendar-grid__month-header,
+  .calendar-grid__month-cell {
+    width: 32px;
+    padding-right: 2px;
+  }
+
+  .calendar-grid__month-name {
+    font-size: 9px;
+  }
+
+  .calendar-grid__month-year {
+    font-size: 8px;
+  }
+
+  .calendar-grid__weekday {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+
+  .calendar-grid__weekdays,
+  .calendar-grid__days,
+  .calendar-grid__weeks,
+  .calendar-grid__week-row {
+    gap: var(--spacing-xs);
+  }
+
+  .calendar-grid__week-row {
+    min-height: calc((100vh - 140px) / 4);
+  }
+}
